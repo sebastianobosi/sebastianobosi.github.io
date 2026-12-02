@@ -249,6 +249,10 @@ FORMAZIONE = [
     ("Accademia di Fotografia di moda", "Ferrari Fashion School", "ott 2019 – set 2022"),
     ("Istituto Tecnico, Grafica e comunicazione", "Istituto Salesiano San Zeno", "2014 – 2019"),
 ]
+HACKATHON = [
+    ("Eight Sleep Design Hackathon", "Eight Sleep · Milano", "nov 2026",
+     "Uno dei 30 designer selezionati tra centinaia di candidature. Case study disponibile su richiesta."),
+]
 HARD_SKILLS = ["Discovery", "Wireframing", "Prototyping", "User testing", "Grafica", "Scrittura", "HTML", "CSS"]
 STRUMENTI = ["Figma", "CleverTap", "Claude", "ChatGPT", "Photoshop"]
 SOFT_SKILLS = ["Team working", "Networking", "Impatto sociale", "Proattività", "Precisione", "Mentoring", "People oriented", "Creatività"]
@@ -990,6 +994,7 @@ def cv_page():
     <section class="section stack" style="--gap:12px" aria-labelledby="esperienza"><h2 id="esperienza" class="h3">Esperienza</h2>{esp(ESPERIENZA, DETTAGLI)}</section>
     <section class="section stack" style="--gap:12px" aria-labelledby="progetti"><h2 id="progetti" class="h3">Progetti (case study)</h2><ul class="cv-list">{progetti}</ul></section>
     <section class="section stack" style="--gap:12px" aria-labelledby="formazione"><h2 id="formazione" class="h3">Formazione</h2>{esp(FORMAZIONE)}</section>
+    <section class="section stack" style="--gap:12px" aria-labelledby="hackathon"><h2 id="hackathon" class="h3">Hackathon</h2>{esp([(a, b, c) for a, b, c, _ in HACKATHON], {a: d for a, _, _, d in HACKATHON})}</section>
     <section class="section stack" style="--gap:16px" aria-labelledby="competenze"><h2 id="competenze" class="h3">Competenze</h2>
       <p><strong>Hard skill:</strong> {", ".join(HARD_SKILLS + ["Design system", "Accessibilità WCAG 2.2", "Architettura dell’informazione", "User flow", "Brand identity", "Motion design", "Newsletter e landing page", "Customer journey", "Marketing automation"])}</p>
       <p><strong>Strumenti:</strong> {", ".join(STRUMENTI)}</p>
@@ -1009,6 +1014,7 @@ def llms_txt():
              "## Esperienza", ""]
     righe += [f"- {a}, {b} ({c or 'freelance'}): {DETTAGLI.get(a, '')}".rstrip(": ") for a, b, c in ESPERIENZA]
     righe += ["", "## Formazione", ""] + [f"- {a}, {b} ({c})" for a, b, c in FORMAZIONE]
+    righe += ["", "## Hackathon", ""] + [f"- {a}, {b} ({c}): {d}" for a, b, c, d in HACKATHON]
     righe += ["", "## Competenze", "", "- Hard skill: " + ", ".join(HARD_SKILLS), "- Strumenti: " + ", ".join(STRUMENTI),
               "- Ambiti: " + ", ".join(KNOWS_ABOUT), "- Soft skill: " + ", ".join(SOFT_SKILLS),
               "- Lingue: " + ", ".join(f"{a} ({b.lower()})" for a, b, _ in LINGUE), ""]
