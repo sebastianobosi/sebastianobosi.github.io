@@ -48,6 +48,10 @@ def main():
     s.append(p("Formazione", h2))
     for a, b, c in B.FORMAZIONE:
         s.append(p(f"{a} | {b} | {c}", voce))
+    s.append(p("Hackathon", h2))
+    for a, b, c, d in B.HACKATHON:
+        s.append(p(f"{a} | {b.replace(' · ', ', ')} | {c}", voce))
+        s.append(p(d))
     s += [p("Competenze", h2),
           p("Hard skill: " + ", ".join(B.HARD_SKILLS + ["Design system", "Accessibilità WCAG 2.2", "Architettura dell’informazione", "User flow", "Brand identity", "Motion design", "Newsletter e landing page", "Customer journey", "Marketing automation"])),
           p("Strumenti: " + ", ".join(B.STRUMENTI)),
